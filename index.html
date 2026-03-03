@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Album Foto - IT Edition</title>
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome pentru iconițe -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Font modern pentru IT theme -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        code, .monospace {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translate3d(100%, 0, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+        
+        @keyframes matrix {
+            0% {
+                background-position: 0% 0%;
+            }
+            100% {
+                background-position: 100% 100%;
+            }
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .photo-item {
+            animation: slideIn 0.5s ease-out forwards;
+        }
+        
+        .group {
+            animation: slideIn 0.5s ease-out forwards;
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        .drag-over {
+            border: 4px dashed #00ff9d !important;
+            background-color: rgba(0, 255, 157, 0.1) !important;
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.3);
+        }
+        
+        .animate__fadeInRight {
+            animation: fadeInRight 0.5s both;
+        }
+        
+        .matrix-bg {
+            background: linear-gradient(45deg, 
+                rgba(0, 255, 157, 0.05) 25%, 
+                transparent 25%, 
+                transparent 50%, 
+                rgba(0, 255, 157, 0.05) 50%, 
+                rgba(0, 255, 157, 0.05) 75%, 
+                transparent 75%, 
+                transparent
+            );
+            background-size: 100px 100px;
+            animation: matrix 20s linear infinite;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+        }
+        
+        .glow-border {
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.3);
+        }
+        
+        .terminal-cursor {
+            display: inline-block;
+            width: 10px;
+            height: 1.2em;
+            background-color: #00ff9d;
+            animation: blink 1s infinite;
+        }
+        
+        .binary-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 255, 157, 0.03) 2px,
+                rgba(0, 255, 157, 0.03) 4px
+            );
+            pointer-events: none;
+        }
+        
+        /* Stilizare scrollbar cyberpunk */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+            border: 1px solid #00ff9d;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00ff9d, #00cc7a);
+            border-radius: 0;
+            border: 1px solid #00ff9d;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #00cc7a, #009955);
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen p-4 relative">
+    
+    <!-- Binary rain background -->
+    <div class="binary-rain"></div>
+    
+    <!-- Matrix grid background -->
+    <div class="absolute inset-0 matrix-bg opacity-20"></div>
+    
+    <div class="max-w-6xl mx-auto relative z-10">
+        <!-- Header cu temă IT -->
+        <div class="bg-gray-900/90 backdrop-blur-lg border border-[#00ff9d] rounded-lg p-8 mb-6 transform hover:scale-[1.02] transition-all duration-300 glow-border">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2 text-[#00ff9d]">
+                    <i class="fas fa-terminal text-xl"></i>
+                    <span class="monospace text-sm">Generator Album Foto</span>
+                </div>
+                <div class="flex gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-[#00ff9d]"></div>
+                </div>
+            </div>
+            
+            <h1 class="text-4xl md:text-5xl font-bold text-center mb-2 text-[#00ff9d] monospace glow-text">
+                <i class="fas fa-code mr-3"></i>
+                Generator de Albume Foto
+                <span class="terminal-cursor"></span>
+            </h1>
+            <p class="text-center text-gray-400 text-lg monospace">
+                <i class="fas fa-chevron-right text-[#00ff9d]"></i>
+                Cu imagini predefinite + încărcare proprie
+                <i class="fas fa-chevron-left text-[#00ff9d]"></i>
+            </p>
+            
+            <!-- Status bar -->
+            <div class="mt-4 flex items-center justify-between text-xs monospace text-gray-500 border-t border-[#00ff9d]/30 pt-4">
+                <span><i class="fas fa-circle text-[#00ff9d] mr-2"></i>SISTEM ACTIV</span>
+                <span><i class="fas fa-hdd mr-2"></i>SPAȚIU OCUPAT: <span id="storageInfo">0 MB</span></span>
+                <span><i class="fas fa-microchip mr-2"></i>v2.0.1</span>
+            </div>
+        </div>
+
+        <!-- Zona de upload cu temă IT -->
+        <div class="bg-gray-900/90 backdrop-blur-lg border border-[#00ff9d] rounded-lg p-8 mb-6 
+                    transition-all duration-300 hover:shadow-2xl relative overflow-hidden"
+             id="uploadSection">
+            
+            <!-- Efect de scanare -->
+            <div class="absolute inset-0 bg-gradient-to-r from-[#00ff9d]/5 to-transparent pointer-events-none"></div>
+            
+            <div class="text-center relative z-10">
+                <div class="mb-6">
+                    <i class="fas fa-cloud-upload-alt text-7xl text-[#00ff9d] mb-4 pulse-animation"></i>
+                    <h2 class="text-2xl font-semibold text-white mb-2 monospace">
+                        <i class="fas fa-folder-open text-[#00ff9d] mr-2"></i>SURSĂ IMAGINI
+                    </h2>
+                    <p class="text-gray-400 mb-4 monospace text-sm">
+                        <span class="text-[#00ff9d]">></span> Alege între imagini predefinite sau propriile tale fotografii
+                    </p>
+                </div>
+
+                <!-- Butoane pentru imagini predefinite -->
+                <div class="flex justify-center gap-4 mb-6 flex-wrap">
+                    <button onclick="loadStockImages('nature')" 
+                            class="bg-transparent border-2 border-[#00ff9d] text-[#00ff9d] px-6 py-3 rounded-lg 
+                                 font-semibold text-lg shadow-lg hover:shadow-[#00ff9d]/20 
+                                 transform hover:scale-105 transition-all duration-300 
+                                 flex items-center gap-3">
+                        <i class="fas fa-tree"></i>
+                        Imagini Natură
+                    </button>
+                    
+                    <button onclick="loadStockImages('tech')" 
+                            class="bg-transparent border-2 border-[#00ff9d] text-[#00ff9d] px-6 py-3 rounded-lg 
+                                 font-semibold text-lg shadow-lg hover:shadow-[#00ff9d]/20 
+                                 transform hover:scale-105 transition-all duration-300 
+                                 flex items-center gap-3">
+                        <i class="fas fa-microchip"></i>
+                        Imagini Tech
+                    </button>
+                    
+                    <button onclick="loadStockImages('city')" 
+                            class="bg-transparent border-2 border-[#00ff9d] text-[#00ff9d] px-6 py-3 rounded-lg 
+                                 font-semibold text-lg shadow-lg hover:shadow-[#00ff9d]/20 
+                                 transform hover:scale-105 transition-all duration-300 
+                                 flex items-center gap-3">
+                        <i class="fas fa-city"></i>
+                        Imagini Orașe
+                    </button>
+                </div>
+
+                <!-- Input file custom cu temă IT -->
+                <div class="relative inline-block group mt-4">
+                    <input type="file" 
+                           id="photoInput" 
+                           multiple 
+                           accept="image/*" 
+                           class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20">
+                    <div class="bg-transparent border-2 border-blue-500 text-blue-500 px-8 py-4 rounded-lg 
+                              font-semibold text-lg shadow-lg group-hover:shadow-blue-500/20 
+                              transform group-hover:scale-105 transition-all duration-300 
+                              flex items-center gap-3 relative z-10">
+                        <i class="fas fa-upload"></i>
+                        <span>Încarcă propriile imagini</span>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-center gap-4 flex-wrap">
+                    <button onclick="generateAlbum()" 
+                            class="bg-[#00ff9d] text-black px-10 py-4 rounded-lg 
+                                 font-semibold text-lg shadow-lg transition-all duration-300 
+                                 transform hover:scale-105 hover:shadow-[#00ff9d]/50 
+                                 flex items-center gap-3 font-bold">
+                        <i class="fas fa-play"></i>
+                        Generează Album
+                    </button>
+                    
+                    <button onclick="clearAllPhotos()" 
+                            class="bg-transparent border-2 border-red-500 text-red-500 px-6 py-4 rounded-lg 
+                                 font-semibold text-lg shadow-lg transition-all duration-300 
+                                 transform hover:scale-105 hover:bg-red-500/10 flex items-center gap-3">
+                        <i class="fas fa-trash-alt"></i>
+                        Șterge toate
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Album container cu temă IT -->
+        <div class="bg-gray-900/90 backdrop-blur-lg border border-[#00ff9d] rounded-lg p-8">
+            <div class="flex items-center justify-between mb-6 flex-wrap gap-4">
+                <h2 class="text-2xl font-bold text-white monospace">
+                    <i class="fas fa-database text-[#00ff9d] mr-2"></i>
+                    ALBUM FOTO [<span id="photoCount">0</span>]
+                </h2>
+                <div class="flex items-center gap-4 flex-wrap">
+                    <span class="bg-[#00ff9d]/10 text-[#00ff9d] px-4 py-2 rounded-full text-sm font-semibold monospace border border-[#00ff9d]/30" id="storageUsed">
+                        0 MB
+                    </span>
+                    <button onclick="downloadAlbum()" class="bg-transparent border-2 border-blue-500 text-blue-500 px-4 py-2 rounded-lg text-sm transition-all duration-300 flex items-center gap-2 hover:bg-blue-500/10">
+                        <i class="fas fa-download"></i>
+                        Descarcă album
+                    </button>
+                    <button onclick="shareAlbum()" class="bg-transparent border-2 border-purple-500 text-purple-500 px-4 py-2 rounded-lg text-sm transition-all duration-300 flex items-center gap-2 hover:bg-purple-500/10">
+                        <i class="fas fa-share-alt"></i>
+                        Distribuie
+                    </button>
+                </div>
+            </div>
+
+            <!-- Terminal status line -->
+            <div class="mb-4 p-2 bg-black/50 border border-[#00ff9d]/30 rounded-lg text-xs monospace text-[#00ff9d] flex items-center gap-2">
+                <i class="fas fa-circle"></i>
+                <span id="systemStatus">SISTEM: AȘTEPTĂ COMENZI</span>
+            </div>
+
+            <!-- Grid pentru fotografii -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="photoGrid">
+                <!-- Placeholder când nu sunt imagini -->
+                <div class="col-span-full text-center py-16" id="emptyState">
+                    <i class="fas fa-database text-7xl text-gray-700 mb-4"></i>
+                    <p class="text-gray-500 text-xl mb-2 monospace">NICI O IMAGINE</p>
+                    <p class="text-gray-600 monospace text-sm">> Încarcă imagini sau folosește imaginile predefinite</p>
+                    <div class="mt-6">
+                        <span class="text-[#00ff9d] text-3xl animate-bounce inline-block">↓</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Console output -->
+            <div class="mt-6 p-4 bg-black/50 border border-[#00ff9d]/30 rounded-lg monospace text-xs">
+                <div class="flex items-center gap-2 text-[#00ff9d] mb-2">
+                    <i class="fas fa-terminal"></i>
+                    <span>CONSOLĂ:</span>
+                </div>
+                <div id="consoleOutput" class="text-gray-400">
+                    <span class="text-[#00ff9d]">></span> Sistem pornit. Așteaptă comenzi...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pentru vizualizare imagine mare -->
+    <div id="imageModal" class="fixed inset-0 bg-black/95 hidden items-center justify-center z-50 backdrop-blur-lg" onclick="if(event.target === this) closeModal()">
+        <div class="relative max-w-4xl max-h-[90vh] mx-4 border-2 border-[#00ff9d] rounded-lg p-1 bg-black">
+            <div class="absolute top-0 left-0 right-0 bg-black/90 border-b border-[#00ff9d]/30 p-2 flex items-center gap-2 text-xs monospace">
+                <i class="fas fa-eye text-[#00ff9d]"></i>
+                <span class="text-[#00ff9d]">VIZUALIZARE: </span>
+                <span id="modalFileName" class="text-gray-400">imagine.jpg</span>
+                <span class="ml-auto text-gray-500">[ESC] pentru a închide</span>
+            </div>
+            <img id="modalImage" src="" alt="Vizualizare mare" class="w-full h-full object-contain rounded-lg mt-10">
+            <div class="absolute bottom-4 right-4 flex gap-2">
+                <button onclick="downloadCurrentImage()" class="bg-[#00ff9d] text-black w-10 h-10 rounded-lg flex items-center justify-center hover:bg-[#00cc7a] transition-colors">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button onclick="closeModal()" class="bg-red-500 text-white w-10 h-10 rounded-lg flex items-center justify-center hover:bg-red-600 transition-colors">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Arrays pentru a stoca imaginile
+        let uploadedImages = [];
+        let currentModalImage = '';
+        let currentModalFileName = '';
+        
+        // Imagini predefinite (stock photos de la Unsplash - surse sigure)
+        const stockImages = {
+            nature: [
+                { name: 'forest_mist.jpg', url: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=300&fit=crop', size: 245760 },
+                { name: 'mountain_lake.jpg', url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400&h=300&fit=crop', size: 289012 },
+                { name: 'sunset_beach.jpg', url: 'https://images.unsplash.com/photo-1507525425510-1f7c5e4b4b1f?w=400&h=300&fit=crop', size: 198345 },
+                { name: 'waterfall.jpg', url: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=400&h=300&fit=crop', size: 267891 },
+                { name: 'aurora.jpg', url: 'https://images.unsplash.com/photo-1483347756197-71ef80e95f73?w=400&h=300&fit=crop', size: 312456 },
+                { name: 'desert.jpg', url: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=400&h=300&fit=crop', size: 223678 },
+                { name: 'flowers.jpg', url: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=300&fit=crop', size: 178923 },
+                { name: 'stars.jpg', url: 'https://images.unsplash.com/photo-1419242902214-272b3f2b3b1f?w=400&h=300&fit=crop', size: 345678 }
+            ],
+            tech: [
+                { name: 'coding_setup.jpg', url: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=300&fit=crop', size: 234567 },
+                { name: 'server_room.jpg', url: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=300&fit=crop', size: 278901 },
+                { name: 'ai_chip.jpg', url: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=400&h=300&fit=crop', size: 198234 },
+                { name: 'cyber_security.jpg', url: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&h=300&fit=crop', size: 287654 },
+                { name: 'robot.jpg', url: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=300&fit=crop', size: 212345 },
+                { name: 'circuit.jpg', url: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=400&h=300&fit=crop', size: 256789 },
+                { name: 'data_center.jpg', url: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=300&fit=crop', size: 298765 },
+                { name: 'vr_headset.jpg', url: 'https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=400&h=300&fit=crop', size: 234123 }
+            ],
+            city: [
+                { name: 'nyc_skyline.jpg', url: 'https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?w=400&h=300&fit=crop', size: 287654 },
+                { name: 'tokyo_night.jpg', url: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400&h=300&fit=crop', size: 312345 },
+                { name: 'london_bridge.jpg', url: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&h=300&fit=crop', size: 256789 },
+                { name: 'paris_eiffel.jpg', url: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&h=300&fit=crop', size: 234567 },
+                { name: 'dubai.jpg', url: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&h=300&fit=crop', size: 276543 },
+                { name: 'san_francisco.jpg', url: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=400&h=300&fit=crop', size: 245678 },
+                { name: 'sydney.jpg', url: 'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=400&h=300&fit=crop', size: 267890 },
+                { name: 'rome.jpg', url: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=400&h=300&fit=crop', size: 223456 }
+            ]
+        };
+
+        // Funcție pentru încărcarea imaginilor predefinite
+        function loadStockImages(category) {
+            const emptyState = document.getElementById('emptyState');
+            const consoleOutput = document.getElementById('consoleOutput');
+            
+            if (emptyState) emptyState.style.display = 'none';
+            
+            const images = stockImages[category];
+            let loadedCount = 0;
+            
+            consoleOutput.innerHTML = `<span class="text-[#00ff9d]">></span> Se încarcă imagini din categoria: ${category}...`;
+            
+            images.forEach(img => {
+                // Simulăm încărcarea imaginii
+                fetch(img.url)
+                    .then(response => response.blob())
+                    .then(blob => {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            uploadedImages.push({
+                                src: e.target.result,
+                                name: img.name,
+                                size: img.size,
+                                type: 'image/jpeg',
+                                category: category
+                            });
+                            
+                            addImageToGrid(e.target.result, img.name, img.size);
+                            updatePhotoCount();
+                            updateStorageInfo();
+                            
+                            loadedCount++;
+                            if (loadedCount === images.length) {
+                                consoleOutput.innerHTML = `<span class="text-[#00ff9d]">></span> Încărcate cu succes ${loadedCount} imagini din categoria ${category}`;
+                                showNotification(`Încărcate ${loadedCount} imagini`, 'success');
+                            }
+                        };
+                        reader.readAsDataURL(blob);
+                    })
+                    .catch(error => {
+                        console.error('Error loading image:', error);
+                        // Fallback: folosim URL-ul direct
+                        uploadedImages.push({
+                            src: img.url,
+                            name: img.name,
+                            size: img.size,
+                            type: 'image/jpeg',
+                            category: category
+                        });
+                        
+                        addImageToGrid(img.url, img.name, img.size);
+                        updatePhotoCount();
+                        updateStorageInfo();
+                        
+                        loadedCount++;
+                        if (loadedCount === images.length) {
+                            consoleOutput.innerHTML = `<span class="text-[#00ff9d]">></span> Încărcate cu succes ${loadedCount} imagini din categoria ${category}`;
+                            showNotification(`Încărcate ${loadedCount} imagini`, 'success');
+                        }
+                    });
+            });
+        }
+
+        function generateAlbum() {
+            const input = document.getElementById('photoInput');
+            const emptyState = document.getElementById('emptyState');
+            const consoleOutput = document.getElementById('consoleOutput');
+            const systemStatus = document.getElementById('systemStatus');
+            
+            if (!input.files || input.files.length === 0) {
+                showNotification('EROARE: Nu ai selectat niciun fișier!', 'error');
+                consoleOutput.innerHTML = '<span class="text-red-500">></span> Eroare: Nu s-au detectat fișiere';
+                return;
+            }
+            
+            if (emptyState) emptyState.style.display = 'none';
+            
+            let validFiles = 0;
+            let totalSize = 0;
+            
+            systemStatus.innerHTML = 'SISTEM: PROCESARE FISIERE...';
+            
+            for (let i = 0; i < input.files.length; i++) {
+                const file = input.files[i];
+                totalSize += file.size;
+                
+                if (!file.type.startsWith('image/')) {
+                    showNotification(`ATENȚIE: ${file.name} nu este o imagine validă`, 'error');
+                    consoleOutput.innerHTML = `<span class="text-yellow-500">></span> Atenție: Se sare peste fișierul invalid: ${file.name}`;
+                    continue;
+                }
+                
+                validFiles++;
+                
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    uploadedImages.push({
+                        src: e.target.result,
+                        name: file.name,
+                        size: file.size,
+                        type: file.type
+                    });
+                    
+                    addImageToGrid(e.target.result, file.name, file.size);
+                    updatePhotoCount();
+                    updateStorageInfo();
+                }
+                
+                reader.readAsDataURL(file);
+            }
+            
+            if (validFiles > 0) {
+                showNotification(`SUCCES: ${validFiles} fișier(e) încărcate`, 'success');
+                consoleOutput.innerHTML = `<span class="text-[#00ff9d]">></span> Încărcate ${validFiles} imagine(i) în memorie. Dimensiune totală: ${(totalSize / 1024).toFixed(1)} KB`;
+                systemStatus.innerHTML = 'SISTEM: GATA';
+            }
+            
+            input.value = '';
+        }
+
+        function addImageToGrid(imageSrc, fileName, fileSize) {
+            const photoGrid = document.getElementById('photoGrid');
+            
+            const photoItem = document.createElement('div');
+            photoItem.className = 'group relative bg-gray-800/50 border border-[#00ff9d]/30 rounded-lg overflow-hidden transform transition-all duration-300 hover:scale-105 hover:border-[#00ff9d] hover:shadow-[#00ff9d]/20 photo-item';
+            
+            const escapedSrc = imageSrc.replace(/'/g, "\\'");
+            const escapedName = fileName.replace(/'/g, "\\'");
+            
+            photoItem.innerHTML = `
+                <div class="absolute top-0 left-0 right-0 bg-black/50 text-[#00ff9d] text-xs p-1 monospace flex items-center gap-1 z-10">
+                    <i class="fas fa-file-image"></i>
+                    <span class="truncate">${fileName.substring(0, 20)}${fileName.length > 20 ? '...' : ''}</span>
+                </div>
+                <img src="${imageSrc}" 
+                     alt="${fileName}" 
+                     class="w-full h-48 object-cover cursor-pointer mt-6"
+                     onclick="openModal('${escapedSrc}', '${escapedName}')">
+                <div class="p-2 bg-black/50 border-t border-[#00ff9d]/30">
+                    <div class="flex justify-between items-center text-xs monospace">
+                        <span class="text-[#00ff9d]">${(fileSize / 1024).toFixed(1)} KB</span>
+                        <button onclick="deletePhoto(this, '${escapedSrc}')" class="text-red-500 hover:text-red-400 transition-colors">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            photoGrid.appendChild(photoItem);
+        }
+
+        function deletePhoto(button, imageSrc) {
+            const photoItem = button.closest('.group');
+            
+            uploadedImages = uploadedImages.filter(img => img.src !== imageSrc);
+            photoItem.remove();
+            
+            updatePhotoCount();
+            updateStorageInfo();
+            showNotification('Imagine ștearsă din album', 'info');
+            
+            const photoGrid = document.getElementById('photoGrid');
+            if (photoGrid.children.length === 0) {
+                document.getElementById('emptyState').style.display = 'block';
+            }
+        }
+
+        function clearAllPhotos() {
+            const photoGrid = document.getElementById('photoGrid');
+            const emptyState = document.getElementById('emptyState');
+            const consoleOutput = document.getElementById('consoleOutput');
+            
+            photoGrid.innerHTML = '';
+            emptyState.style.display = 'block';
+            uploadedImages = [];
+            
+            updatePhotoCount();
+            updateStorageInfo();
+            showNotification('Toate imaginile au fost șterse', 'info');
+            consoleOutput.innerHTML = '<span class="text-yellow-500">></span> Toate fișierele au fost șterse';
+        }
+
+        function updatePhotoCount() {
+            const photoGrid = document.getElementById('photoGrid');
+            const count = photoGrid.children.length;
+            const photoCount = document.getElementById('photoCount');
+            photoCount.textContent = count;
+        }
+
+        function updateStorageInfo() {
+            const storageUsed = document.getElementById('storageUsed');
+            const storageInfo = document.getElementById('storageInfo');
+            const totalSize = uploadedImages.reduce((acc, img) => acc + img.size, 0);
+            const sizeMB = (totalSize / (1024 * 1024)).toFixed(2);
+            storageUsed.textContent = `${sizeMB} MB`;
+            storageInfo.textContent = `${sizeMB} MB`;
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 px-6 py-3 rounded-lg shadow-xl transform transition-all duration-500 z-50 animate__fadeInRight monospace border ${
+                type === 'success' ? 'bg-green-900/90 border-green-500 text-green-500' : 
+                type === 'error' ? 'bg-red-900/90 border-red-500 text-red-500' : 'bg-blue-900/90 border-blue-500 text-blue-500'
+            }`;
+            
+            notification.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : 
+                                   type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+                    <span class="font-medium">${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        function openModal(imageSrc, fileName) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalFileName = document.getElementById('modalFileName');
+            
+            modalImage.src = imageSrc;
+            modalFileName.textContent = fileName || 'imagine.jpg';
+            currentModalImage = imageSrc;
+            currentModalFileName = fileName;
+            
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function downloadCurrentImage() {
+            if (!currentModalImage) return;
+            
+            const link = document.createElement('a');
+            link.href = currentModalImage;
+            link.download = currentModalFileName || `imagine_${new Date().getTime()}.jpg`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showNotification('Imagine descărcată cu succes', 'success');
+        }
+
+        // Drag & Drop
+        const uploadSection = document.getElementById('uploadSection');
+        
+        uploadSection.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadSection.classList.add('drag-over');
+        });
+
+        uploadSection.addEventListener('dragleave', () => {
+            uploadSection.classList.remove('drag-over');
+        });
+
+        uploadSection.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadSection.classList.remove('drag-over');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                document.getElementById('photoInput').files = files;
+                generateAlbum();
+            }
+        });
+
+        document.getElementById('photoInput').addEventListener('change', function(e) {
+            const count = e.target.files.length;
+            if (count > 0) {
+                showNotification(`SELECTATE: ${count} fișier(e) gata de procesare`, 'info');
+            }
+        });
+
+        function downloadAlbum() {
+            if (uploadedImages.length === 0) {
+                showNotification('EROARE: Nu există date de exportat', 'error');
+                return;
+            }
+            
+            const albumData = {
+                metadata: {
+                    version: "2.0.1",
+                    created: new Date().toISOString(),
+                    total_files: uploadedImages.length,
+                    total_size: `${(uploadedImages.reduce((acc, img) => acc + img.size, 0) / (1024 * 1024)).toFixed(2)} MB`
+                },
+                files: uploadedImages.map((img, index) => ({
+                    id: index + 1,
+                    name: img.name,
+                    size: `${(img.size / 1024).toFixed(1)} KB`,
+                    type: img.type || 'image/jpeg',
+                    category: img.category || 'incărcate'
+                }))
+            };
+            
+            const blob = new Blob([JSON.stringify(albumData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `album-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('Datele albumului au fost exportate', 'success');
+        }
+
+        function shareAlbum() {
+            if (uploadedImages.length === 0) {
+                showNotification('EROARE: Nu există date de distribuit', 'error');
+                return;
+            }
+            
+            const text = `📸 Generator Album Foto\nTotal imagini: ${uploadedImages.length}\nDimensiune: ${(uploadedImages.reduce((acc, img) => acc + img.size, 0) / (1024 * 1024)).toFixed(2)} MB\nGenerat: ${new Date().toLocaleString()}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Albumul meu foto',
+                    text: text,
+                }).catch(() => {
+                    showNotification('Distribuire anulată', 'info');
+                });
+            } else {
+                navigator.clipboard.writeText(text).then(() => {
+                    showNotification('Date copiate în clipboard!', 'success');
+                }).catch(() => {
+                    showNotification('Browserul nu suportă distribuirea', 'error');
+                });
+            }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updatePhotoCount();
+            updateStorageInfo();
+        });
+    </script>
+</body>
+</html>
