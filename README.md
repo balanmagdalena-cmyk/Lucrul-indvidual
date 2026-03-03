@@ -1,0 +1,1 @@
+# Lucrul-indvidual
